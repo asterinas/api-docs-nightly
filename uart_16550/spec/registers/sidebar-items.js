@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Divisor","FifoTriggerLevel","InterruptType","Parity","WordLength"],"mod":["offsets"],"struct":["FCR","IER","ISR","LCR","LSR","MCR","MSR"],"type":["DATA","DLL","DLM","SPR"]};

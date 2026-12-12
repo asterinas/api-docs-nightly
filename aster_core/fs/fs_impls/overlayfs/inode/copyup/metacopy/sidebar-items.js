@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["METACOPY_MAX_BYTES","METACOPY_V0_RECORD"],"fn":["has_metacopy"]};

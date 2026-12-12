@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["REDIRECT_MAX_BYTES"],"enum":["RedirectPath"],"fn":["decode_redirect","read_redirect"]};

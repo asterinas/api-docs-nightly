@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["MAX_READAHEAD_PAGES"],"enum":["ReadaheadTrigger"],"struct":["Readahead","ReadaheadState"]};
