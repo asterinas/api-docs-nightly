@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["CLK_FREQUENCY_HZ","FIFO_SIZE","MAX_BAUD_RATE_ERROR_PERCENT","NUM_REGISTERS"],"enum":["InvalidDivisorError"],"fn":["calc_baud_rate","calc_divisor","calc_frequency"],"mod":["registers"]};

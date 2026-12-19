@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="uart_16550"><title>uart_16550 - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-1f5a765c.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="uart_16550" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (5f4effd57 2026-11-13)" data-channel="nightly" data-search-js="search-69faa2c4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="../crates.js"></script><script defer src="../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc mod crate"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Crate uart_16550</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../uart_16550/index.html">uart_<wbr>16550</a><span class="version">0.10.0</span></h2></div><div class="sidebar-elems"><ul class="block"><li><a id="all-types" href="all.html">All Items</a></li></ul><section id="rustdoc-toc"><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#uart_16550" title="uart_16550">uart_16550</a><ul><li><a href="#features" title="Features">Features</a></li><li><a href="#focus-scope--limitations" title="Focus, Scope &#38; Limitations">Focus, Scope &amp; Limitations</a></li></ul></li><li><a href="#overview" title="Overview">Overview</a></li><li><a href="#example-minimal---x86-port-io" title="Example (Minimal - x86 Port IO)">Example (Minimal - x86 Port IO)</a></li><li><a href="#example-minimal---mmio" title="Example (Minimal - MMIO)">Example (Minimal - MMIO)</a></li><li><a href="#example-recommended" title="Example (Recommended)">Example (Recommended)</a></li><li><a href="#testing-on-real-hardware" title="Testing on Real Hardware">Testing on Real Hardware</a><ul><li><a href="#establish-a-serial-connection-and-test-using-linux" title="Establish a Serial Connection and Test Using Linux">Establish a Serial Connection and Test Using Linux</a></li><li><a href="#test-this-driver" title="Test This Driver">Test This Driver</a></li></ul></li></ul><h3><a href="#modules">Crate Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#enums" title="Enums">Enums</a></li></ul></section><div id="rustdoc-modnav"></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Crate <span>uart_<wbr>16550</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/uart_16550/lib.rs.html#5-1535">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="uart_16550"><a class="doc-anchor" href="#uart_16550">§</a>uart_16550</h2>
+<p>Simple yet highly configurable low-level driver for
+<a href="https://en.wikipedia.org/wiki/16550_UART">16550 UART devices</a>, typically known and used as serial ports or
+COM ports. Easy integration into Rust while providing fine-grained control
+where needed (e.g., for kernel drivers).</p>
+<p>The “serial device” or “COM port” in typical x86 machines is almost always
+backed by a <strong>16550 UART devices</strong>, may it be physical or emulated. This
+crate offers convenient and powerful abstractions for these devices, and
+also works for other architectures, such as ARM or RISC-V, by offering
+support for MMIO-mapped devices. Custom backends (e.g., hypercall-based I/O
+in confidential VMs) are also supported, see the <a href="backend/index.html" title="mod uart_16550::backend"><code>backend</code></a> module.</p>
+<p>Serial ports are especially useful for debugging or operating system
+learning projects. See <a href="struct.Uart16550.html" title="struct uart_16550::Uart16550"><code>Uart16550</code></a> to get started.</p>
+<h3 id="features"><a class="doc-anchor" href="#features">§</a>Features</h3>
+<ul>
+<li>✅ Full configure, transmit, receive, and interrupt support for UART
+16550–compatible devices</li>
+<li>✅ High-level, ergonomic abstractions and types paired with support for
+plain integers</li>
+<li>✅ Straightforward to integrate, highly configurable when needed</li>
+<li>✅ Validated on <strong>real hardware</strong> as well as across different virtual
+machines</li>
+<li>✅ Fully type-safe and derived directly from the official
+<a href="https://en.wikipedia.org/wiki/16550_UART">specification</a></li>
+<li>✅ Supports <strong>x86 port-mapped I/O</strong>, <strong>memory-mapped I/O</strong> (MMIO), as well
+as custom backends.</li>
+<li>✅ <code>no_std</code>-compatible and allocation-free by design</li>
+<li>✅ Compatible with all architectures supported by Rust (x86/x86_64, ARM,
+RISC-V, …)</li>
+</ul>
+<h3 id="focus-scope--limitations"><a class="doc-anchor" href="#focus-scope--limitations">§</a>Focus, Scope &amp; Limitations</h3>
+<p>While serial ports are often used in conjunction with VT102-like terminal
+emulation, the primary focus of this crate is strict specification
+compliance and convenient direct access to the underlying hardware for
+transmitting and receiving bytes, including all necessary device
+configuration.</p>
+<p>For basic terminal-related functionality, such as newline normalization and
+backspace handling, we provide <a href="struct.Uart16550Tty.html" title="struct uart_16550::Uart16550Tty"><code>Uart16550Tty</code></a> as a <strong>basic</strong> convenience
+layer.</p>
+<h2 id="overview"><a class="doc-anchor" href="#overview">§</a>Overview</h2>
+<p>Use <a href="struct.Uart16550Tty.html" title="struct uart_16550::Uart16550Tty"><code>Uart16550Tty</code></a> for a quick start to write to a terminal via your
+serial connection. For more fine-grained low-level control, please have a
+look at <a href="struct.Uart16550.html" title="struct uart_16550::Uart16550"><code>Uart16550</code></a> instead.</p>
+<p>Both types are generic over a <a href="backend/trait.Backend.html" title="trait uart_16550::backend::Backend"><code>Backend</code></a>, which performs the register
+accesses: <a href="backend/struct.PioBackend.html" title="struct uart_16550::backend::PioBackend"><code>PioBackend</code></a> for x86 port I/O, <a href="backend/struct.MmioBackend.html" title="struct uart_16550::backend::MmioBackend"><code>MmioBackend</code></a> for MMIO, or your
+own backend for anything else, e.g., hypercall-based I/O in confidential
+VMs. See the <a href="backend/index.html" title="mod uart_16550::backend"><code>backend</code></a> module.</p>
+<p>The following examples show usage of <a href="struct.Uart16550.html" title="struct uart_16550::Uart16550"><code>Uart16550</code></a>.</p>
+<h2 id="example-minimal---x86-port-io"><a class="doc-anchor" href="#example-minimal---x86-port-io">§</a>Example (Minimal - x86 Port IO)</h2>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>uart_16550::{Config, Uart16550};
+
+<span class="comment">// SAFETY: The port is valid and we have exclusive access.
+</span><span class="kw">let </span><span class="kw-2">mut </span>uart = <span class="kw">unsafe </span>{ Uart16550::new_port(<span class="number">0x3f8</span>).unwrap() };
+uart.init(Config::default()).expect(<span class="string">"should init device successfully"</span>);
+uart.send_bytes_exact(<span class="string">b"hello world!"</span>);</code></pre></div><h2 id="example-minimal---mmio"><a class="doc-anchor" href="#example-minimal---mmio">§</a>Example (Minimal - MMIO)</h2>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>uart_16550::{Config, Uart16550};
+<span class="kw">use </span>core::ptr::{<span class="self">self</span>, NonNull};
+
+<span class="kw">let </span>mmio_address = ptr::with_exposed_provenance_mut::&lt;u8&gt;(<span class="number">0x1000</span>);
+<span class="kw">let </span>mmio_address = NonNull::new(mmio_address).unwrap();
+
+<span class="comment">// SAFETY: The address is valid and we have exclusive access.
+</span><span class="kw">let </span><span class="kw-2">mut </span>uart = <span class="kw">unsafe </span>{ Uart16550::new_mmio(mmio_address, <span class="number">4</span>).unwrap() };
+uart.init(Config::default()).expect(<span class="string">"should init device successfully"</span>);
+uart.send_bytes_exact(<span class="string">b"hello world!"</span>);</code></pre></div><h2 id="example-recommended"><a class="doc-anchor" href="#example-recommended">§</a>Example (Recommended)</h2>
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>uart_16550::{Config, Uart16550};
+<span class="kw">use </span>core::ptr::{<span class="self">self</span>, NonNull};
+
+<span class="kw">let </span>mmio_address = ptr::with_exposed_provenance_mut::&lt;u8&gt;(<span class="number">0x1000</span>);
+<span class="kw">let </span>mmio_address = NonNull::new(mmio_address).unwrap();
+
+<span class="comment">// SAFETY: The address is valid and we have exclusive access.
+</span><span class="kw">let </span><span class="kw-2">mut </span>uart = <span class="kw">unsafe </span>{ Uart16550::new_mmio(mmio_address, <span class="number">4</span>).expect(<span class="string">"should be valid port"</span>) };
+<span class="comment">//                                 ^ or `new_port(0x3f8)`
+</span>uart.init(Config::default()).expect(<span class="string">"should init device successfully"</span>);
+uart.test_loopback().expect(<span class="string">"should have working loopback mode"</span>);
+<span class="comment">// Note: Might fail on real hardware with some null-modem cables, e.g.,
+// without DSR and CTS. Sending and receiving data can still work then.
+</span><span class="kw">if </span>uart.check_connected().is_err() {
+    <span class="comment">// Handle as appropriate, e.g., log a warning.
+</span>}
+uart.send_bytes_exact(<span class="string">b"hello world!"</span>);</code></pre></div>
+<p>See <a href="struct.Uart16550.html" title="struct uart_16550::Uart16550"><code>Uart16550</code></a> for more details.</p>
+<h2 id="testing-on-real-hardware"><a class="doc-anchor" href="#testing-on-real-hardware">§</a>Testing on Real Hardware</h2><h3 id="establish-a-serial-connection-and-test-using-linux"><a class="doc-anchor" href="#establish-a-serial-connection-and-test-using-linux">§</a>Establish a Serial Connection and Test Using Linux</h3>
+<p>You need two machines, one must have a physical COM1 port. In this example,
+we’re using Linux.</p>
+<p>Connect your COM1 port to another computer. You will need:</p>
+<ul>
+<li>Cable: COM1 pin-out to DE9 (RS-232)</li>
+<li>Cable: DE-9 (RS-232) to USB Serial</li>
+<li>Null modem component (can be a cable or adapter): This enables
+point-to-point communication by crossing the RX and TX lines of both
+communication partners.</li>
+</ul>
+<p>Test serial connection works:</p>
+<ul>
+<li>Machine 1: <code>$ sudo minicom -D /dev/ttyS0</code></li>
+<li>Machine 2: <code>$ sudo minicom -D /dev/ttyUSB0</code></li>
+</ul>
+<p>Most likely, both Linux machines will use the default baud rate of
+<a href="enum.BaudRate.html#variant.Baud9600" title="variant uart_16550::BaudRate::Baud9600"><code>BaudRate::Baud9600</code></a>. If not, boot the Linux machines with an
+<a href="https://docs.kernel.org/admin-guide/serial-console.html">updated command line</a>.</p>
+<p>If you can send data between both parties, you can proceed with the next
+step.</p>
+<h3 id="test-this-driver"><a class="doc-anchor" href="#test-this-driver">§</a>Test This Driver</h3>
+<p>Build your own (mini) operating system using this driver and check if you
+can receive data from Machine 2 (see above) or send data to it.</p>
+<p>A relatively easy and flexible approach is to build a UEFI application and
+copy the resulting EFI file onto a USB stick with a bootable partition
+to path <code>EFI\BOOT\BOOTX64.EFI</code>.</p>
+<p>The workflow with <code>minicom</code> on Machine 2 is the same.</p>
+</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="backend/index.html" title="mod uart_16550::backend">backend</a></dt><dd>Abstraction over the I/O backend (Hardware Abstraction Layer (HAL)).</dd><dt><a class="mod" href="spec/index.html" title="mod uart_16550::spec">spec</a></dt><dd>Constants, Register Offsets, and Register Bits.</dd></dl><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.ByteReceiveError.html" title="struct uart_16550::ByteReceiveError">Byte<wbr>Receive<wbr>Error</a></dt><dd>There is currently no data to read.</dd><dt><a class="struct" href="struct.Config.html" title="struct uart_16550::Config">Config</a></dt><dd>Configuration for a <a href="struct.Uart16550.html" title="struct uart_16550::Uart16550"><code>Uart16550</code></a>.</dd><dt><a class="struct" href="struct.ConfigRegisterDump.html" title="struct uart_16550::ConfigRegisterDump">Config<wbr>Register<wbr>Dump</a></dt><dd>A dump of all (readable) config registers of <a href="struct.Uart16550.html" title="struct uart_16550::Uart16550"><code>Uart16550</code></a>.</dd><dt><a class="struct" href="struct.Uart16550.html" title="struct uart_16550::Uart16550">Uart16550</a></dt><dd>Powerful abstraction over a <a href="https://en.wikipedia.org/wiki/16550_UART">16550 UART device</a> with access to
+low-level details paired with strong flexibility for higher-level layers.</dd><dt><a class="struct" href="struct.Uart16550Tty.html" title="struct uart_16550::Uart16550Tty">Uart16550<wbr>Tty</a></dt><dd>Lightweight, opinionated wrapper around <a href="struct.Uart16550.html" title="struct uart_16550::Uart16550"><code>Uart16550</code></a> for sending Rust
+strings to a connected TTY (terminal).</dd></dl><h2 id="enums" class="section-header">Enums<a href="#enums" class="anchor">§</a></h2><dl class="item-table"><dt><a class="enum" href="enum.BaudRate.html" title="enum uart_16550::BaudRate">Baud<wbr>Rate</a></dt><dd>The speed of data transmission, measured in symbols (bits) per second.</dd><dt><a class="enum" href="enum.ByteSendError.html" title="enum uart_16550::ByteSendError">Byte<wbr>Send<wbr>Error</a></dt><dd>Errors that happen when trying to send a byte</dd><dt><a class="enum" href="enum.InitError.html" title="enum uart_16550::InitError">Init<wbr>Error</a></dt><dd>Errors that can happen when a <a href="struct.Uart16550.html" title="struct uart_16550::Uart16550"><code>Uart16550</code></a> initialized in
+<a href="struct.Uart16550.html#method.init" title="method uart_16550::Uart16550::init"><code>Uart16550::init</code></a>.</dd><dt><a class="enum" href="enum.InvalidAddressError.html" title="enum uart_16550::InvalidAddressError">Invalid<wbr>Address<wbr>Error</a></dt><dd>The specified address is invalid because it is either null or doesn’t allow
+for <code><a href="spec/constant.NUM_REGISTERS.html" title="constant uart_16550::spec::NUM_REGISTERS">NUM_REGISTERS</a> - 1</code> subsequent addresses.</dd><dt><a class="enum" href="enum.LoopbackError.html" title="enum uart_16550::LoopbackError">Loopback<wbr>Error</a></dt><dd>The loopback test failed.</dd><dt><a class="enum" href="enum.RemoteReadyToReceiveError.html" title="enum uart_16550::RemoteReadyToReceiveError">Remote<wbr>Ready<wbr>ToReceive<wbr>Error</a></dt><dd>Errors indicating the device is not ready to send data.</dd><dt><a class="enum" href="enum.Uart16550TtyError.html" title="enum uart_16550::Uart16550TtyError">Uart16550<wbr>TtyError</a></dt><dd>Errors that the constructors of <a href="struct.Uart16550Tty.html" title="struct uart_16550::Uart16550Tty"><code>Uart16550Tty</code></a> may return.</dd></dl></section></div></main></body></html>
