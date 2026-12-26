@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["DIRECT_BIO_BLOCKS","DIRECT_BIO_MAX_PAGES","DIRECT_READ_WINDOW_BLOCKS","DIRECT_WRITE_WINDOW_BLOCKS"],"fn":["is_block_aligned"],"struct":["PendingDirectWrites"]};

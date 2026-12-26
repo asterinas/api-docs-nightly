@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["ZERO_BATCH_BLOCKS"],"enum":["PruneResult"],"fn":["merge_adjacent_extents","zero_new_blocks"],"struct":["AllocatedBlocks","PreparedUpdate"]};

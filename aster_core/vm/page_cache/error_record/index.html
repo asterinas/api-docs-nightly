@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Reporting backend writeback failures to applications."><title>aster_core::vm::page_cache::error_record - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-1f5a765c.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="aster_core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (5f4effd57 2026-11-13)" data-channel="nightly" data-search-js="search-69faa2c4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module error_record</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../aster_core/index.html">aster_<wbr>core</a><span class="version">0.1.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module error_<wbr>record</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#state-layout" title="State layout">State layout</a></li><li><a href="#example" title="Example">Example</a></li></ul><h3><a href="#reexports">Module Items</a></h3><ul class="block"><li><a href="#reexports" title="Re-exports">Re-exports</a></li><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#constants" title="Constants">Constants</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In aster_<wbr>core::<wbr>vm::<wbr>page_<wbr>cache</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../index.html">aster_core</a>::<wbr><a href="../../index.html">vm</a>::<wbr><a href="../index.html">page_cache</a></div><h1>Module <span>error_<wbr>record</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../src/aster_core/vm/page_cache/error_record.rs.html#3-278">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Reporting backend writeback failures to applications.</p>
+<p>Backend I/O can fail after a buffered write has returned successfully.
+<a href="struct.ErrorRecord.html" title="struct aster_core::vm::page_cache::error_record::ErrorRecord"><code>ErrorRecord</code></a> preserves these failures so later <code>fsync</code>, <code>fdatasync</code>, or
+<code>syncfs</code> calls can report them. Each open file description keeps an
+<a href="struct.ErrorObserver.html" title="struct aster_core::vm::page_cache::error_record::ErrorObserver"><code>ErrorObserver</code></a>: checking it against the record reports failures not yet
+observed by that description and updates the observer’s state.
+Independent opens have independent observers; duplicated descriptors share one.</p>
+<p>Recovery and any data rewriting are the application’s responsibility.
+Successful writeback does not clear earlier errors, and
+multiple failures may coalesce into the latest errno.</p>
+<h2 id="state-layout"><a class="doc-anchor" href="#state-layout">§</a>State layout</h2><div class="example-wrap"><pre class="language-text"><code>+----------------------+----------+------------------+
+| 31..13: generation   | 12: seen | 11..0: errno     |
++----------------------+----------+------------------+
+|       19 bits        |  1 bit   |     12 bits      |
++----------------------+----------+------------------+</code></pre></div>
+<ul>
+<li><strong>errno</strong> stores the latest error code; zero denotes the initial error-free state.</li>
+<li><strong>seen</strong> indicates that a check has reported this state, not that every observer has.
+Recording clears it; checking tries to set it so newly sampled observers skip old errors.</li>
+<li><strong>generation</strong> advances when recording after a seen error, distinguishing repeated
+failures with the same errno. It wraps, so sufficiently stale observers can miss errors.</li>
+</ul>
+<h2 id="example"><a class="doc-anchor" href="#example">§</a>Example</h2>
+<p>The observers below belong to independent opens of the same file.
+Each check models the history-reporting step of <code>fsync</code>, assuming its current
+I/O succeeds. An error from this step is returned to userspace by <code>fsync</code>.</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use crate</span>::{prelude::Errno, vm::page_cache::ErrorRecord};
+
+<span class="kw">let </span>local_error_record = ErrorRecord::default();
+<span class="comment">// open("file") twice: each open file description creates its own observer.
+</span><span class="kw">let </span><span class="kw-2">mut </span>first = local_error_record.sample();
+<span class="kw">let </span><span class="kw-2">mut </span>second = local_error_record.sample();
+
+<span class="comment">// A buffered write succeeds, but its backend I/O later fails.
+</span>local_error_record.record(Errno::EIO);
+
+<span class="comment">// fsync(first) reports EIO to userspace. This check marks the record SEEN
+// and updates first's reporting state, leaving second's state unchanged.
+</span><span class="kw">let </span>fsync_result = local_error_record.check_and_update(<span class="kw-2">&amp;mut </span>first);
+<span class="macro">assert_eq!</span>(fsync_result.unwrap_err().error(), Errno::EIO);
+
+<span class="comment">// Another thread using the same open description (also through dup())
+// shares first's observer, so fsync does not report this EIO again.
+</span><span class="macro">assert!</span>(local_error_record.check_and_update(<span class="kw-2">&amp;mut </span>first).is_ok());
+
+<span class="comment">// open("file") after SEEN: this new description skips the old failure.
+</span><span class="kw">let </span><span class="kw-2">mut </span>later = local_error_record.sample();
+<span class="macro">assert!</span>(local_error_record.check_and_update(<span class="kw-2">&amp;mut </span>later).is_ok());
+
+<span class="comment">// fsync(second) also reports EIO: every independent open that predates
+// the failure must learn about it.
+</span><span class="kw">let </span>fsync_result = local_error_record.check_and_update(<span class="kw-2">&amp;mut </span>second);
+<span class="macro">assert_eq!</span>(fsync_result.unwrap_err().error(), Errno::EIO);</code></pre></div>
+<p><code>SEEN</code> records that a check reported the failure, not that data was recovered.
+Applications remain responsible for recovery after receiving the error.</p>
+</div></details><h2 id="reexports" class="section-header">Re-exports<a href="#reexports" class="anchor">§</a></h2><dl class="item-table reexports"><dt id="reexport.AtomicU32"><code>use core::sync::atomic::AtomicU32;</code><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dt id="reexport.Ordering"><code>use core::sync::atomic::Ordering;</code><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dt><code>use crate::<a class="mod" href="../../../prelude/index.html" title="mod aster_core::prelude">prelude</a>::*;</code><span title="Restricted Visibility">&nbsp;🔒</span> </dt></dl><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.ErrorObserver.html" title="struct aster_core::vm::page_cache::error_record::ErrorObserver">Error<wbr>Observer</a><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dd>An independent observer of one <a href="struct.ErrorRecord.html" title="struct aster_core::vm::page_cache::error_record::ErrorRecord"><code>ErrorRecord</code></a>.</dd><dt><a class="struct" href="struct.ErrorRecord.html" title="struct aster_core::vm::page_cache::error_record::ErrorRecord">Error<wbr>Record</a><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dd>A shared record of the latest writeback error, initially error-free.</dd></dl><h2 id="constants" class="section-header">Constants<a href="#constants" class="anchor">§</a></h2><dl class="item-table"><dt><a class="constant" href="constant.COUNTER_INCREMENT.html" title="constant aster_core::vm::page_cache::error_record::COUNTER_INCREMENT">COUNTER_<wbr>INCREMENT</a><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dt><a class="constant" href="constant.ERROR_MASK.html" title="constant aster_core::vm::page_cache::error_record::ERROR_MASK">ERROR_<wbr>MASK</a><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dt><a class="constant" href="constant.SEEN.html" title="constant aster_core::vm::page_cache::error_record::SEEN">SEEN</a><span title="Restricted Visibility">&nbsp;🔒</span> </dt></dl></section></div></main></body></html>

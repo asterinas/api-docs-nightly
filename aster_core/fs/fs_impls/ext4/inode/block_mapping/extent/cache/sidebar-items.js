@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["INLINE_READ_NODES","MAX_CLEAN_NODES","READ_BATCH_NODES","WRITEBACK_BATCH_NODES"],"enum":["NodeRead"],"fn":["writeback_batch"],"struct":["CacheInner","ExtentNodeCache","NodeWriteback"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["CommitMode","PageSelection","VmoCommitError","VmoMapMode"],"fn":["get_page_idx_range"],"mod":["handle","options","reclaim"],"struct":["BackedVmo","Vmo","VmoFlags","WritableMappingStatus"]};

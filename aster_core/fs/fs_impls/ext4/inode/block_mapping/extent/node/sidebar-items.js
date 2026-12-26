@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["ENTRY_SIZE","EXTENT_MAGIC","EXTERNAL_NODE_CAPACITY","INLINE_NODE_CAPACITY","MAX_EXTENT_DEPTH","MAX_INITIALIZED_EXTENT_LEN","MAX_UNWRITTEN_EXTENT_LEN","UNWRITTEN_EXTENT_BIAS"],"enum":["NodeEntries"],"struct":["Extent","ExtentIdx","ExtentNode","RawExtent","RawExtentHeader","RawExtentIdx"]};

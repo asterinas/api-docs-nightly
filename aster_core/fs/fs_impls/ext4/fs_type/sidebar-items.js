@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"static":["EXT2_TYPE","EXT4_TYPE"],"struct":["ExtFsType"]};
