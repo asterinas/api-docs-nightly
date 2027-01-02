@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["MAX_PENDING_WRITES"],"fn":["check_bio_status"],"struct":["WriteBatch"],"trait":["JournalStorage"]};

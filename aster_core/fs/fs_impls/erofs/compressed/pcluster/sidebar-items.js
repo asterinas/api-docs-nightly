@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["block_input_page_index"],"mod":["batch","input"],"struct":["Pcluster","PclusterManager","PclusterState"],"type":["ProcessedFragments"]};

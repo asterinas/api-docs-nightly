@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["WORD_BITS"],"struct":["BitmapState","IdBitmap"]};

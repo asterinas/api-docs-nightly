@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["FB_MAJOR_ID"],"fn":["init_in_first_kthread"],"mod":["ioctl_defs"],"struct":["Fb","FbBitfield","FbCmapUser","FbFixScreenInfo","FbHandle","FbMapHandle","FbVarScreenInfo"]};

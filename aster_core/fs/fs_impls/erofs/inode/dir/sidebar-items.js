@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["BLOCK_SIZE"],"fn":["dir_entry_inode_type","read_dir_bytes","read_entry"],"struct":["DirBlock"],"type":["NameBuf"]};

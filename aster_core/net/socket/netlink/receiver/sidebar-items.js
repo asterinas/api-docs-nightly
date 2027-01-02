@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["NETLINK_DEFAULT_MEM_LIMIT"],"struct":["MessageQueue","MessageReceiver"],"trait":["QueueableMessage"]};

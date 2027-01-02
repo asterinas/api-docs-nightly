@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["AllocationMode","MappingChange","MappingRangeCursor","MappingTreeType","TruncateAction","TruncateProgress"],"mod":["block_ptr_tree","extent"],"struct":["BlockMapping","PreparedTruncate","RawBlockPtrs","TruncateBudget"]};

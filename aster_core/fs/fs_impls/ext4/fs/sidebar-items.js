@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["ROOT_INO"],"enum":["BlockReuse","MountFlavor","StatBlockAccounting"],"struct":["Ext4","Ext4MountOptions"]};

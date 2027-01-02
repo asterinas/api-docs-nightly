@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["BLOCK_SIZE","SECTOR_SIZE"],"enum":["BioDirection","BioStatus"],"struct":["BioSegment","Duration","IoBatch","Range","RwMutex","RwMutexReadGuard","RwMutexWriteGuard"],"trait":["AlignExt","BlockDevice","Deref","DerefMut","VmIo","VmIoFill"],"type":["Bid"]};

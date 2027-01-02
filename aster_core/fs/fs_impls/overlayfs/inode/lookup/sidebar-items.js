@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["REDIRECT_MAX_RESTARTS"],"enum":["Lookup","NegativeLookup","RedirectAcceptance"],"fn":["redirect_path_components"],"struct":["RedirectWalkState"]};

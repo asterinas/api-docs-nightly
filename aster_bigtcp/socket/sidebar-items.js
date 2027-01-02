@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["TCP_RECV_BUF_LEN","TCP_SEND_BUF_LEN","UDP_RECV_MEM_LIMIT","UDP_SEND_MEM_LIMIT"],"enum":["ConnectState","ReceiveBehavior"],"struct":["NeedIfacePoll","RawTcpOption","RawTcpSocketExt","SocketEvents"],"trait":["RawTcpSetOption","SocketEventObserver"],"type":["TcpConnection","TcpListener","UdpSocket"]};

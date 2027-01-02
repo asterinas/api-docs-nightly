@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["init"],"mod":["compressed","decompressor","device","fs","fs_type","impl_for_vfs","inode","meta","ondisk","super_block"]};

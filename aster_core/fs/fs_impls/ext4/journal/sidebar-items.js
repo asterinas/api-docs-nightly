@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["JOURNAL_INO"],"fn":["persist_superblock"],"mod":["orphan","storage","transaction"],"struct":["MountedJournal"]};

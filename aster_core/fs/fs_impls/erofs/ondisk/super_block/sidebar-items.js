@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["EROFS_SUPER_MAGIC_V1","LZ4_CONFIG_SIZE","SUPER_BLOCK_BASE_SIZE","SUPER_BLOCK_CHECKSUM_COVERAGE_SIZE","SUPER_BLOCK_OFFSET","SUPPORTED_BLOCK_SIZE","SUPPORTED_BLOCK_SIZE_BITS","SUPPORTED_INCOMPAT_FEATURES"],"fn":["read_compression_config_bytes"],"struct":["FeatureCompatSet","FeatureInCompatSet","RawLz4Config","RawSuperBlock"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["ExtentMappingRange"],"struct":["ExtentChildRef","ExtentPath","ExtentRangeCursor","PathLevel"]};

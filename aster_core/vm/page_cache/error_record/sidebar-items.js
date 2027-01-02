@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["COUNTER_INCREMENT","ERROR_MASK","SEEN"],"struct":["ErrorObserver","ErrorRecord"]};

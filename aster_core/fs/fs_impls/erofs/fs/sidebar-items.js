@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["CACHE_STRATEGY_OPTION"],"enum":["CacheStrategy"],"struct":["AtomicErofsMountOptions","Erofs","ErofsMountOptions","InodeCache"]};

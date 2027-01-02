@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["DIR_ENTRY_SIZE"],"enum":["DirEntryType"],"struct":["RawDirEntry"]};

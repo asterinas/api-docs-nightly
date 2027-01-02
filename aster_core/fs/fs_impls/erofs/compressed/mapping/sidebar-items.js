@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["BLOCK_SIZE","MAX_PCLUSTER_OUTPUT_SIZE"],"enum":["CompressedExtent","LclusterEntry","ProcessingKind"],"fn":["corrupt_index","find_extent_end","find_extent_head","inline_input_offset","read_compact_index","read_full_index","read_index"],"struct":["HeadEntry","NonheadEntry","PclusterMapping"]};

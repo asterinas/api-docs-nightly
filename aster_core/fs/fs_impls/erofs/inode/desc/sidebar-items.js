@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["BLOCK_SIZE"],"enum":["CompressionIndexKind","FlatPageMapping","InodeDataLayout"],"fn":["checked_stored_time","inode_offset"],"struct":["CompressedLayout","DecodedInode","InodeDesc"]};

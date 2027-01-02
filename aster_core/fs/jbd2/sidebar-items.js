@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["MAX_RECOVERY_ENTRIES"],"fn":["read_superblock","validate_empty_journal"],"mod":["device","format","journal","log","page","recovery","transaction"],"struct":["Journal","JournalOptions","ReplayedJournal"],"type":["BlockImages","TransactionId"]};

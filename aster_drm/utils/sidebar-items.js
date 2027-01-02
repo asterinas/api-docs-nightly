@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"struct":["DrmFixedPoint","DrmRect","DrmSize"],"type":["DrmCrtcRect","DrmPixelRect","DrmSourceRect"]};

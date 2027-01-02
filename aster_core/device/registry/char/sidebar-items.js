@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["DYNAMIC_MAJOR_ID_RANGES","MAX_MAJOR","MAX_MINOR"],"fn":["acquire_device_id","acquire_major","acquire_region","allocate_major","lookup","major_devices","register","reserve_region","unregister"],"static":["DEVICE_REGISTRY","REGIONS"],"struct":["DeviceIdRegionOwner","MajorIdOwner","Region"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["BODY_HEADER_SIZE","ENTRY_HEADER_SIZE","XATTR_ALIGN"],"enum":["ShortXattrNamespace"],"fn":["inline_xattr_size"],"struct":["RawXattrBodyHeader","RawXattrEntryHeader"]};

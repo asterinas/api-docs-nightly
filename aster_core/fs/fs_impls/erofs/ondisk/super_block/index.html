@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Raw EROFS superblock layout and format constants."><title>aster_core::fs::fs_impls::erofs::ondisk::super_block - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../../../static.files/rustdoc-1f5a765c.css"><meta name="rustdoc-vars" data-root-path="../../../../../../" data-static-root-path="../../../../../../static.files/" data-current-crate="aster_core" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (5f4effd57 2026-11-13)" data-channel="nightly" data-search-js="search-69faa2c4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module super_block</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../../../aster_core/index.html">aster_<wbr>core</a><span class="version">0.1.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module super_<wbr>block</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#feature-flags" title="Feature flags">Feature flags</a><ul><li><a href="#compatible-features" title="Compatible features">Compatible features</a></li><li><a href="#incompatible-features" title="Incompatible features">Incompatible features</a></li></ul></li></ul><h3><a href="#reexports">Module Items</a></h3><ul class="block"><li><a href="#reexports" title="Re-exports">Re-exports</a></li><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#constants" title="Constants">Constants</a></li><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In aster_<wbr>core::<wbr>fs::<wbr>fs_<wbr>impls::<wbr>erofs::<wbr>ondisk</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../../../index.html">aster_core</a>::<wbr><a href="../../../../index.html">fs</a>::<wbr><a href="../../../index.html">fs_impls</a>::<wbr><a href="../../index.html">erofs</a>::<wbr><a href="../index.html">ondisk</a></div><h1>Module <span>super_<wbr>block</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../../../src/aster_core/fs/fs_impls/erofs/ondisk/mod.rs.html#12">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Raw EROFS superblock layout and format constants.</p>
+<p>The 128-byte superblock starts at absolute byte offset 1024.
+It is followed by <code>sb_extslots</code> 16-byte extension slots.
+The superblock and all extension slots must fit in the first filesystem block.</p>
+<div class="example-wrap"><pre class="language-text"><code>0                       1024                1152
+┌───────────────────────┬────────────────────┬──────────────────────┬───────────────────────────┐
+│ unused / boot data    │ superblock         │ extension slots      │ compression configuration │
+│                       │ 128 bytes          │ 16 bytes per slot    │ optional, variable length │
+└───────────────────────┴────────────────────┴──────────────────────┴───────────────────────────┘</code></pre></div>
+<p><a href="struct.RawSuperBlock.html" title="struct aster_core::fs::fs_impls::erofs::ondisk::super_block::RawSuperBlock"><code>RawSuperBlock</code></a> mirrors the 128-byte on-disk superblock.
+Fields are interpreted as little-endian values.
+When <a href="struct.FeatureInCompatSet.html#associatedconstant.COMPR_CFGS" title="associated constant aster_core::fs::fs_impls::erofs::ondisk::super_block::FeatureInCompatSet::COMPR_CFGS"><code>FeatureInCompatSet::COMPR_CFGS</code></a> is set, <code>RawSuperBlock::compression_union</code>
+(offset <code>0x54</code>) is an algorithm bitmap, and per-algorithm configuration records
+follow the superblock and extension slots.
+Each record begins with a 2-byte little-endian payload length (<code>0</code> encodes 64 KiB)
+followed by that algorithm’s configuration payload (at least 14 bytes for LZ4).
+Without this flag, the field stores the legacy maximum LZ4 match distance in bytes.
+The LZ4 decoder retains the entire output buffer for back-references,
+so it does not need the maximum match distance stored in either form.</p>
+<h2 id="feature-flags"><a class="doc-anchor" href="#feature-flags">§</a>Feature flags</h2><h3 id="compatible-features"><a class="doc-anchor" href="#compatible-features">§</a>Compatible features</h3>
+<p>These flags belong to <a href="struct.FeatureCompatSet.html" title="struct aster_core::fs::fs_impls::erofs::ondisk::super_block::FeatureCompatSet"><code>FeatureCompatSet</code></a>.
+Superblock validation accepts and preserves unknown compatible bits.</p>
+<h4 id="core-metadata"><a class="doc-anchor" href="#core-metadata">§</a>Core metadata</h4>
+<ul>
+<li><code>SB_CHKSUM</code> (supported): Stores a CRC32C checksum in the superblock’s
+<code>checksum</code> field; mounting verifies it before accepting the image.</li>
+<li><code>MTIME</code> (supported): Extended inode timestamps record modification time
+rather than change time.</li>
+</ul>
+<h4 id="xattrs"><a class="doc-anchor" href="#xattrs">§</a>Xattrs</h4>
+<ul>
+<li><code>XATTR_FILTER</code> (accepted without the Bloom-filter optimization): Stores an
+inverted Bloom filter for the inode’s xattr names.
+The reader ignores the filter and scans xattr entries directly.</li>
+<li><code>METABOX</code> (unsupported): Stores the shared xattr area
+in the metabox inode’s decoded data instead of the area at <code>xattr_blkaddr</code>.
+Accepted at mount time because it is a compatible feature,
+but querying xattrs on an inode with shared xattr indices fails.</li>
+<li><code>PLAIN_XATTR_PFX</code> (unsupported): Stores the long xattr prefix table in a
+standalone region instead of metabox or packed inode data.
+Actual use requires the unsupported <a href="struct.FeatureInCompatSet.html#associatedconstant.XATTR_PREFIXES" title="associated constant aster_core::fs::fs_impls::erofs::ondisk::super_block::FeatureInCompatSet::XATTR_PREFIXES"><code>FeatureInCompatSet::XATTR_PREFIXES</code></a> feature.</li>
+<li><code>ISHARE_XATTRS</code> (unsupported): Enables cross-image inode/page-cache sharing
+by tagging files with content-fingerprint xattrs (unrelated to ordinary
+shared xattrs within a single image). Requires the unsupported
+<a href="struct.FeatureInCompatSet.html#associatedconstant.XATTR_PREFIXES" title="associated constant aster_core::fs::fs_impls::erofs::ondisk::super_block::FeatureInCompatSet::XATTR_PREFIXES"><code>FeatureInCompatSet::XATTR_PREFIXES</code></a> feature.</li>
+</ul>
+<h3 id="incompatible-features"><a class="doc-anchor" href="#incompatible-features">§</a>Incompatible features</h3>
+<p>These flags belong to <a href="struct.FeatureInCompatSet.html" title="struct aster_core::fs::fs_impls::erofs::ondisk::super_block::FeatureInCompatSet"><code>FeatureInCompatSet</code></a>.
+Mounting fails if any unsupported incompatible feature bit is set.</p>
+<h4 id="compression"><a class="doc-anchor" href="#compression">§</a>Compression</h4>
+<ul>
+<li><code>ZERO_PADDING</code> (supported): Places leading zeros before a compressed payload
+in its physical cluster.
+The first nonzero byte locates the payload and
+determines the exact compressed input range.</li>
+<li><code>COMPR_CFGS</code> (supported for single-block LZ4): Declares compression algorithms in a bitmap
+and adds per-algorithm configuration records after the superblock.
+LZ4 records carry the maximum match distance and physical-cluster size.
+<code>BIG_PCLUSTER</code> is its historical alias.</li>
+<li><code>ZTAILPACKING</code> (supported): Stores a compressed file’s final physical
+cluster inline after its inode metadata instead of in a separate block.</li>
+</ul>
+<h4 id="data-storage-and-addressing"><a class="doc-anchor" href="#data-storage-and-addressing">§</a>Data storage and addressing</h4>
+<ul>
+<li><code>CHUNKED_FILE</code> (unsupported): Replaces a contiguous block range with
+fixed-size chunks and per-chunk locations in inode metadata.</li>
+<li><code>DEVICE_TABLE</code> (unsupported): Adds an external-device table so inode data
+can reference devices other than the primary image.
+<code>COMPR_HEAD2</code> is its historical alias.</li>
+<li><code>FRAGMENTS</code> (unsupported): Stores file tails or whole files in a special
+packed inode located by a fragment reference.
+<code>DEDUPE</code> is its historical alias.</li>
+<li><code>ADDR_48BIT</code> (unsupported): Enables 48-bit block addressing and encoded
+extent records.</li>
+</ul>
+<h4 id="xattrs-1"><a class="doc-anchor" href="#xattrs-1">§</a>Xattrs</h4>
+<ul>
+<li><code>XATTR_PREFIXES</code> (unsupported): Adds a long-prefix table so xattr entries
+store only the suffix after shared prefixes such as <code>trusted.overlay.</code>.</li>
+</ul>
+<h4 id="metabox-metadata"><a class="doc-anchor" href="#metabox-metadata">§</a>Metabox metadata</h4>
+<ul>
+<li><code>METABOX</code> (unsupported): Declares a hidden metabox inode for compressed
+inode and xattr metadata.
+This differs from <a href="struct.FeatureCompatSet.html#associatedconstant.METABOX" title="associated constant aster_core::fs::fs_impls::erofs::ondisk::super_block::FeatureCompatSet::METABOX"><code>FeatureCompatSet::METABOX</code></a>,
+which changes only the shared xattr area’s location.</li>
+</ul>
+<p>Reference: <a href="https://elixir.bootlin.com/linux/v7.3.8/source/fs/erofs/decompressor.c">https://elixir.bootlin.com/linux/v7.3.8/source/fs/erofs/decompressor.c</a>
+Reference: <a href="https://erofs.docs.kernel.org/en/latest/ondisk/core_ondisk.html">https://erofs.docs.kernel.org/en/latest/ondisk/core_ondisk.html</a>
+Reference: <a href="https://erofs.docs.kernel.org/en/latest/ondisk/xattrs.html">https://erofs.docs.kernel.org/en/latest/ondisk/xattrs.html</a></p>
+</div></details><h2 id="reexports" class="section-header">Re-exports<a href="#reexports" class="anchor">§</a></h2><dl class="item-table reexports"><dt id="reexport.offset_of"><code>use core::mem::offset_of;</code><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dt id="reexport.BlockDevice"><code>use aster_block::<a class="trait" href="../../../ext4/prelude/trait.BlockDevice.html" title="trait aster_core::fs::fs_impls::ext4::prelude::BlockDevice">BlockDevice</a>;</code><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dt id="reexport.const_assert"><code>use ostd::<a class="macro" href="../../../../../../ostd/macro.const_assert.html" title="macro ostd::const_assert">const_assert</a>;</code><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dt id="reexport.VmIo"><code>use ostd::mm::<a class="trait" href="../../../exfat/fs/trait.VmIo.html" title="trait aster_core::fs::fs_impls::exfat::fs::VmIo">VmIo</a>;</code><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dt id="reexport.Pod"><code>use crate::prelude::<a class="trait" href="../../../../../prelude/trait.Pod.html" title="trait aster_core::prelude::Pod">Pod</a>;</code><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dt id="reexport.Result"><code>use crate::prelude::<a class="type" href="../../../../../prelude/type.Result.html" title="type aster_core::prelude::Result">Result</a>;</code><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dt id="reexport.bitflags"><code>use crate::prelude::<a class="macro" href="../../../../../prelude/macro.bitflags.html" title="macro aster_core::prelude::bitflags">bitflags</a>;</code><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dt id="reexport.errno"><code>use crate::prelude::<a class="macro" href="../../../../../macro.errno.html" title="macro aster_core::errno">errno</a>;</code><span title="Restricted Visibility">&nbsp;🔒</span> </dt></dl><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.FeatureCompatSet.html" title="struct aster_core::fs::fs_impls::erofs::ondisk::super_block::FeatureCompatSet">Feature<wbr>Compat<wbr>Set</a><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dd>Compatible feature set.</dd><dt><a class="struct" href="struct.FeatureInCompatSet.html" title="struct aster_core::fs::fs_impls::erofs::ondisk::super_block::FeatureInCompatSet">Feature<wbr>InCompat<wbr>Set</a><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dd>Incompatible feature set.</dd><dt><a class="struct" href="struct.RawLz4Config.html" title="struct aster_core::fs::fs_impls::erofs::ondisk::super_block::RawLz4Config">RawLz4<wbr>Config</a><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dd>The fourteen-byte LZ4 configuration payload.</dd><dt><a class="struct" href="struct.RawSuperBlock.html" title="struct aster_core::fs::fs_impls::erofs::ondisk::super_block::RawSuperBlock">RawSuper<wbr>Block</a><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dd>The 128-byte superblock stored at absolute byte offset 1024.</dd></dl><h2 id="constants" class="section-header">Constants<a href="#constants" class="anchor">§</a></h2><dl class="item-table"><dt><a class="constant" href="constant.EROFS_SUPER_MAGIC_V1.html" title="constant aster_core::fs::fs_impls::erofs::ondisk::super_block::EROFS_SUPER_MAGIC_V1">EROFS_<wbr>SUPER_<wbr>MAGIC_<wbr>V1</a><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dt><a class="constant" href="constant.LZ4_CONFIG_SIZE.html" title="constant aster_core::fs::fs_impls::erofs::ondisk::super_block::LZ4_CONFIG_SIZE">LZ4_<wbr>CONFIG_<wbr>SIZE</a><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dd>Size in bytes of the on-disk LZ4 configuration payload.</dd><dt><a class="constant" href="constant.SUPER_BLOCK_BASE_SIZE.html" title="constant aster_core::fs::fs_impls::erofs::ondisk::super_block::SUPER_BLOCK_BASE_SIZE">SUPER_<wbr>BLOCK_<wbr>BASE_<wbr>SIZE</a><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dt><a class="constant" href="constant.SUPER_BLOCK_CHECKSUM_COVERAGE_SIZE.html" title="constant aster_core::fs::fs_impls::erofs::ondisk::super_block::SUPER_BLOCK_CHECKSUM_COVERAGE_SIZE">SUPER_<wbr>BLOCK_<wbr>CHECKSUM_<wbr>COVERAGE_<wbr>SIZE</a><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dd>Size in bytes of the superblock checksum range <code>[1024, 4096)</code>.</dd><dt><a class="constant" href="constant.SUPER_BLOCK_OFFSET.html" title="constant aster_core::fs::fs_impls::erofs::ondisk::super_block::SUPER_BLOCK_OFFSET">SUPER_<wbr>BLOCK_<wbr>OFFSET</a><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dt><a class="constant" href="constant.SUPPORTED_BLOCK_SIZE.html" title="constant aster_core::fs::fs_impls::erofs::ondisk::super_block::SUPPORTED_BLOCK_SIZE">SUPPORTED_<wbr>BLOCK_<wbr>SIZE</a><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dt><a class="constant" href="constant.SUPPORTED_BLOCK_SIZE_BITS.html" title="constant aster_core::fs::fs_impls::erofs::ondisk::super_block::SUPPORTED_BLOCK_SIZE_BITS">SUPPORTED_<wbr>BLOCK_<wbr>SIZE_<wbr>BITS</a><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dt><a class="constant" href="constant.SUPPORTED_INCOMPAT_FEATURES.html" title="constant aster_core::fs::fs_impls::erofs::ondisk::super_block::SUPPORTED_INCOMPAT_FEATURES">SUPPORTED_<wbr>INCOMPAT_<wbr>FEATURES</a><span title="Restricted Visibility">&nbsp;🔒</span> </dt></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.read_compression_config_bytes.html" title="fn aster_core::fs::fs_impls::erofs::ondisk::super_block::read_compression_config_bytes">read_<wbr>compression_<wbr>config_<wbr>bytes</a><span title="Restricted Visibility">&nbsp;🔒</span> </dt><dd>Reads configuration bytes into <code>output</code> from absolute device offset <code>offset</code>.</dd></dl></section></div></main></body></html>

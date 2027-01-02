@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["load_total_unaccepted_bytes"],"mod":["allocator","linked_list","meta","segment","unique","untyped"],"struct":["Frame","FrameRef"]};

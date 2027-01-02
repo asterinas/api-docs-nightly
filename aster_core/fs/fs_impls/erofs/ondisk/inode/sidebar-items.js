@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["COMPACT_INODE_SIZE","EXTENDED_INODE_SIZE","FORMAT_UNSUPPORTED_MASK","INODE_VERSION_MASK"],"enum":["RawDataLayout","RawInode"],"struct":["RawInodeCompact","RawInodeExtended"]};
